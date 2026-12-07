@@ -263,9 +263,11 @@ export async function appendReceiptToMonthlySheet(userId: string, record: Receip
 
   await sheets.spreadsheets.values.append({
     spreadsheetId,
-    range: `'${escapeSheetName(tabName)}'!A12`,
+    range: `'${escapeSheetName(tabName)}'!A12:L`,
     valueInputOption: "USER_ENTERED",
-    insertDataOption: "INSERT_ROWS",
+    // Overwrite the next empty row instead of inserting at row 12. Inserting
+    // there makes Google Sheets move the summary ranges from row 12 to row 13.
+    insertDataOption: "OVERWRITE",
     requestBody: {
       values: [
         [
